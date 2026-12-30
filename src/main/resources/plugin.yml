@@ -7,21 +7,11 @@ depend: [aEconomy]
 description: Venda seus Minérios e Plantações.
 commands:
   vender:
-    description: Venda seus Minérios e Plantações.
+    description: Venda seus itens ou abra o menu de venda.
     aliases: [sell, vendas]
-    usage: /vender
+    usage: /vender [menu]
 
 permissions:
   asell.vender:
-    description: Venda seus Minérios e Plantações.
-    default: true
-  asell.vender.minerios:
-    description: Venda somente de Minérios.
-    default: true
-  asell.vender.farm:
-    description: Venda somente de Plantações.
-    default: true
-
-  asell.vender.tudo:
-    description: Venda Todos os Minérios e Plantações.
+    description: Permite usar o comando /vender e o /vender menu.
     default: true

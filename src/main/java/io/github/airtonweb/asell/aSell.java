@@ -2,6 +2,7 @@ package io.github.airtonweb.asell;
 
 import io.github.airtonweb.aeconomy.api.Economy;
 import org.bukkit.Bukkit;
+import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -20,9 +21,17 @@ public final class aSell extends JavaPlugin {
         }
 
         Economy economy = registration.getProvider();
+        Prices prices = new Prices();
+        SellMenu sellMenu = new SellMenu(prices, economy);
 
-        // Entrega a economia ao comando
-        getCommand("vender").setExecutor(new VenderCommand(economy));
+        getServer().getPluginManager().registerEvents(sellMenu, this);
+
+        PluginCommand command = getCommand("vender");
+        if (command != null) {
+            VenderCommand venderCommand = new VenderCommand(sellMenu);
+            command.setExecutor(venderCommand);
+            command.setTabCompleter(venderCommand);
+        }
 
         Bukkit.getConsoleSender().sendMessage("§2[aSell] §aPlugin ativado com sucesso!");
         Bukkit.getConsoleSender().sendMessage("§2[aSell] §aVersão do Plugin: " + getPluginMeta().getVersion());
