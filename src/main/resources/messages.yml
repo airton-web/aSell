@@ -1,0 +1,33 @@
+commands:
+  no-permission: "%prefix%<gradient:#FF416C:#FF4B2B>Você não tem permissão para isso.</gradient>"
+  player-only: "%prefix%<gradient:#FF416C:#FF4B2B>Apenas jogadores podem executar este comando.</gradient>"
+  usage: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/vender ou /vender menu"
+  usage-admin: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/asell reload"
+  reloaded: "%prefix%<gradient:#56AB2F:#A8E063>Configuração, preços e mensagens recarregados!</gradient>"
+
+sell:
+  sold: "%prefix%&7Você vendeu &f%items%x &7por <gradient:#56AB2F:#A8E063>%total% %currency%</gradient>&7."
+  sold-bonus: "%prefix%&7Você vendeu &f%items%x &7por <gradient:#56AB2F:#A8E063>%total% %currency%</gradient> &8(&e%mult%x&8)&7."
+  actionbar: "<gradient:#56AB2F:#A8E063>+%total% %currency%</gradient> &7(%items%x)"
+  nothing: "%prefix%<gradient:#FF416C:#FF4B2B>Você não tem itens para vender.</gradient>"
+  auto-on: "%prefix%<gradient:#56AB2F:#A8E063>Vender automático ativado!</gradient>"
+  auto-off: "%prefix%<gradient:#FF416C:#FF4B2B>Vender automático desativado.</gradient>"
+  shift-on: "%prefix%<gradient:#56AB2F:#A8E063>Vender com shift ativado!</gradient>"
+  shift-off: "%prefix%<gradient:#FF416C:#FF4B2B>Vender com shift desativado.</gradient>"
+
+menu:
+  title: "<gradient:#56AB2F:#A8E063>Menu de Venda</gradient>"
+  auto-name-on: "<gradient:#56AB2F:#A8E063>Vender Automático</gradient>"
+  auto-name-off: "<gradient:#FF416C:#FF4B2B>Vender Automático</gradient>"
+  auto-desc: "&7Vende automaticamente ao coletar ou farmar."
+  shift-name-on: "<gradient:#56AB2F:#A8E063>Vender com Shift</gradient>"
+  shift-name-off: "<gradient:#FF416C:#FF4B2B>Vender com Shift</gradient>"
+  shift-desc: "&7Vende todo o inventário ao agachar."
+  status-on: "&7Status: &aAtivado"
+  status-off: "&7Status: &cDesativado"
+  click-toggle: "&eClique para alternar."
+  sell-now-name: "<gradient:#F7971E:#FFD200>Vender Agora</gradient>"
+  sell-now-items: "&7Itens vendáveis: &f%items%x"
+  sell-now-value: "&7Valor estimado: <gradient:#56AB2F:#A8E063>%total% %currency%</gradient>"
+  sell-now-mult: "&7Seu multiplicador: &e%mult%x"
+  sell-now-click: "&eClique para vender tudo!"

@@ -1,45 +1,66 @@
 package io.github.airtonweb.asell;
 
 import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
 
-import java.util.HashMap;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.logging.Logger;
 
 public class Prices {
 
-    // Tabela de preços: tipo do item -> preço de 1 unidade
-    private final Map<Material, Double> prices = new HashMap<>();
+    private final Map<Material, Double> prices = new EnumMap<>(Material.class);
+    private final Map<String, Double> multipliers = new LinkedHashMap<>();
+    private final Logger logger;
 
-    public Prices() {
-        // Minérios.
-        prices.put(Material.COAL, 1.0);
-        prices.put(Material.COPPER_INGOT, 5.0);
-        prices.put(Material.IRON_INGOT, 10.0);
-        prices.put(Material.GOLD_INGOT, 20.0);
-        prices.put(Material.LAPIS_LAZULI, 30.0);
-        prices.put(Material.REDSTONE, 40.0);
-        prices.put(Material.QUARTZ, 50.0);
-        prices.put(Material.AMETHYST_SHARD, 60.0);
-        prices.put(Material.DIAMOND, 70.0);
-        prices.put(Material.EMERALD, 80.0);
-        prices.put(Material.NETHERITE_INGOT, 90.0);
-
-        // Plantações.
-        prices.put(Material.WHEAT, 1.0);
-        prices.put(Material.CARROT, 1.0);
-        prices.put(Material.POTATO, 1.0);
-        prices.put(Material.BEETROOT, 1.0);
-        prices.put(Material.SUGAR_CANE, 1.5);
-        prices.put(Material.PUMPKIN, 2.0);
-        prices.put(Material.MELON_SLICE, 0.5);
-        prices.put(Material.CACTUS, 1.0);
-        prices.put(Material.BAMBOO, 0.5);
-        prices.put(Material.NETHER_WART, 3.0);
-        prices.put(Material.COCOA_BEANS, 2.0);
+    public Prices(Logger logger) {
+        this.logger = logger;
     }
 
-    // Devolve o preço de 1 unidade do item, ou 0 se não for vendável
+    public void reload(FileConfiguration config) {
+        prices.clear();
+        multipliers.clear();
+
+        ConfigurationSection priceSection = config.getConfigurationSection("prices");
+        if (priceSection != null) {
+            for (String key : priceSection.getKeys(false)) {
+                Material mat = Material.matchMaterial(key);
+                double val = priceSection.getDouble(key, 0.0);
+                if (mat == null || !mat.isItem()) {
+                    logger.warning("Material inválido em prices." + key);
+                    continue;
+                }
+                if (val > 0 && Double.isFinite(val)) {
+                    prices.put(mat, val);
+                }
+            }
+        }
+
+        ConfigurationSection multSection = config.getConfigurationSection("multipliers");
+        if (multSection != null) {
+            for (String perm : multSection.getKeys(false)) {
+                double mult = multSection.getDouble(perm, 1.0);
+                if (mult > 1.0 && Double.isFinite(mult)) {
+                    multipliers.put(perm, mult);
+                }
+            }
+        }
+    }
+
     public double getPrice(Material material) {
         return prices.getOrDefault(material, 0.0);
+    }
+
+    public double getMultiplier(Player player) {
+        double best = 1.0;
+        for (Map.Entry<String, Double> entry : multipliers.entrySet()) {
+            if (entry.getValue() > best && player.hasPermission(entry.getKey())) {
+                best = entry.getValue();
+            }
+        }
+        return best;
     }
 }

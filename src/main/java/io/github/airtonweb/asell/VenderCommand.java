@@ -11,20 +11,22 @@ import java.util.List;
 public class VenderCommand implements CommandExecutor, TabCompleter {
 
     private final SellMenu sellMenu;
+    private final Messages messages;
 
-    public VenderCommand(SellMenu sellMenu) {
+    public VenderCommand(SellMenu sellMenu, Messages messages) {
         this.sellMenu = sellMenu;
+        this.messages = messages;
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("§cApenas jogadores podem executar este comando.");
+            messages.send(sender, "commands.player-only");
             return true;
         }
 
         if (!player.hasPermission("asell.vender")) {
-            player.sendMessage("§cVocê não tem permissão para usar este comando.");
+            messages.send(player, "commands.no-permission");
             return true;
         }
 
@@ -33,7 +35,7 @@ public class VenderCommand implements CommandExecutor, TabCompleter {
         } else if (args.length == 1 && args[0].equalsIgnoreCase("menu")) {
             sellMenu.open(player);
         } else {
-            player.sendMessage("§cUse: /vender ou /vender menu");
+            messages.send(player, "commands.usage");
         }
 
         return true;

@@ -5,13 +5,20 @@ api-version: '1.21'
 author: airton-web
 depend: [aEconomy]
 description: Venda seus Minérios e Plantações.
+
 commands:
   vender:
     description: Venda seus itens ou abra o menu de venda.
     aliases: [sell, vendas]
     usage: /vender [menu]
+  asell:
+    description: Comando administrativo do aSell.
+    usage: /asell reload
 
 permissions:
   asell.vender:
     description: Permite usar o comando /vender e o /vender menu.
     default: true
+  asell.admin:
+    description: Permite recarregar o aSell (/asell reload).
+    default: op

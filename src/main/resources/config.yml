@@ -1,0 +1,44 @@
+prefix: "<dark_gray>[<gradient:#56AB2F:#A8E063>aSell</gradient><dark_gray>]<white> "
+
+small-caps:
+  enabled: true
+
+options:
+  # ID da moeda no aEconomy (ex.: coins, cash, tokens)
+  currency: "coins"
+  # Intervalo em ticks do Vender Automático no inventário (40 = 2s, útil para itens do aFarm)
+  auto-interval-ticks: 40
+
+# Multiplicadores de venda por permissão (usa o maior que o jogador possuir)
+multipliers:
+  asell.mult.vip: 1.25
+  asell.mult.mvp: 1.5
+  asell.mult.elite: 2.0
+
+# Preço por unidade de cada item (itens compactados do aCompactar multiplicam automaticamente)
+prices:
+  # Minérios
+  COAL: 1.0
+  COPPER_INGOT: 5.0
+  IRON_INGOT: 10.0
+  GOLD_INGOT: 20.0
+  LAPIS_LAZULI: 30.0
+  REDSTONE: 40.0
+  QUARTZ: 50.0
+  AMETHYST_SHARD: 60.0
+  DIAMOND: 70.0
+  EMERALD: 80.0
+  NETHERITE_INGOT: 90.0
+
+  # Plantações
+  WHEAT: 1.0
+  CARROT: 1.0
+  POTATO: 1.0
+  BEETROOT: 1.0
+  SUGAR_CANE: 1.5
+  PUMPKIN: 2.0
+  MELON_SLICE: 0.5
+  CACTUS: 1.0
+  BAMBOO: 0.5
+  NETHER_WART: 3.0
+  COCOA_BEANS: 2.0
