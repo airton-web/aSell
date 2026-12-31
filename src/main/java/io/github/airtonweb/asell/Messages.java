@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 
 public class Messages {
 
-    private static final String DEFAULT_PREFIX = "<dark_gray>[<gradient:#56AB2F:#A8E063>aSell</gradient><dark_gray>]<white> ";
+    private static final String DEFAULT_PREFIX = "";
 
     private final JavaPlugin plugin;
     private FileConfiguration messages;

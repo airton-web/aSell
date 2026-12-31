@@ -1,4 +1,4 @@
-prefix: "<dark_gray>[<gradient:#56AB2F:#A8E063>aSell</gradient><dark_gray>]<white> "
+prefix: ""
 
 small-caps:
   enabled: true
